@@ -1,4 +1,4 @@
-{
+```{
   session: {
     user: {
       current user
@@ -33,4 +33,4 @@
   users: {
     allUsers: [get all users]
   }
-}
+}```
