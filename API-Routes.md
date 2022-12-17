@@ -2,8 +2,7 @@
 
 ## Database Schema Design
 
-This will be our DB schema img
-
+![db_diagram](https://user-images.githubusercontent.com/104551393/208265013-642fcbf2-e58e-4bfd-b616-8bd30333fe62.png)
 
 ## API Documentation
 
