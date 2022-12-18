@@ -440,7 +440,7 @@ Returns a task by its id
         "notes": null,
         "user_id": 1
     },
-    ```
+    
 
 ### Get all tasks by list id
 
