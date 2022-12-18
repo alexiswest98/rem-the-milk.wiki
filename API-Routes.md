@@ -583,3 +583,273 @@ Deletes an existing task
       "statusCode": 401
     }
     ```
+
+## Followers
+
+### Get followers of current user
+
+Returns all followers of the current user
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/follows/followers
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "email": "john.smith@gmail.com",
+      "username": "JohnSmith",
+      "image_url": "image.png"
+    },
+    ```
+
+### Get following of current user
+
+Returns the following of the current user
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/follows/following
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "email": "john.smith@gmail.com",
+      "username": "JohnSmith",
+      "image_url": "image.png"
+    },
+    ```
+
+### Follow selected user
+
+returns the followed user
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /follows/add/:userId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "email": "john.smith@gmail.com",
+      "username": "JohnSmith",
+      "image_url": "image.png"
+    }
+    ```
+
+## Unfollow selected user
+
+### returns the unfollowed user
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /follows/delete/:userId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "email": "john.smith@gmail.com",
+      "username": "JohnSmith",
+      "image_url": "image.png"
+    }
+    ```
+
+## Groups
+
+### Get all groups of current user
+
+Returns all groups of the current user
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/groups/all
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+     'id': self.id,
+     'name': self.name,
+     'image_url': self.image_url,
+     'owner_id': self.owner_id,
+    },
+    ```
+
+
+## Create new group
+
+### Creates a new group for the current user
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/groups/create
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "name": "Cool guys club",
+      "id": "1",
+      "imageurl": "image.jpg",
+      "ownerid": 1
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "name": "Cool guys club",
+      "id": "1",
+      "imageurl": "image.jpg",
+      "ownerid": 1
+    }
+    ```
+
+### Delete a group
+
+Deletes an existing group
+
+* Require Authentication: true
+* Require proper authorization: group must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/groups/:groupId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Group Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+## Members
+
+### Get all members based off of group id
+
+Returns all members based off of group id
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/members/group/:groupId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "email": "john.smith@gmail.com",
+      "username": "JohnSmith",
+      "image_url": "image.png"
+    },
+    ```
+
+## Add member to a group based off of group id
+
+### Creates a new member in the specified group
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/members/:userId/group/:groupId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "email": "john.smith@gmail.com",
+      "username": "JohnSmith",
+      "image_url": "image.png"
+    }
+    ```
+
+Deletes an existing member
+
+* Require Authentication: true
+* Require proper authorization: group must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/members/delete/:userId/group/:groupId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Member Successfully deleted",
+      "statusCode": 200
+    }
+    ```
