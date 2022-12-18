@@ -1,4 +1,6 @@
-```{
+
+```javascript
+{
   session: {
     user: {
       current user
@@ -18,9 +20,9 @@
      list: [list by list ID]
      groupLists: [all lists associated with a particular group ID]
   },
-  followers: {
+  follows: {
       Followers: [followers of current user],
-      Following: [following of current user 
+      userId: [associated user] (following user)
     },
   specTask: {
     DayTask: [tasks due for the current day],
@@ -34,3 +36,4 @@
     allUsers: [get all users]
   }
 }
+```
