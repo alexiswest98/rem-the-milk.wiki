@@ -460,8 +460,8 @@ Returns all the tasks associated with a list id
 
     ```json
    {
-        "completedBy": "Mon, 02 Jan 2023 00:00:00 GMT",
-        "due": "Mon, 02 Jan 2023 00:00:00 GMT",
+        "completedBy": "Mon 02 Jan 2023 00:00:00 GMT",
+        "due": "Mon 02 Jan 2023 00:00:00 GMT",
         "list_id": 1,
         "id": 2,
         "name": "Eat a sandwich",
