@@ -19,18 +19,18 @@
 * Update a current user's task
 * Delete a task
 
-##Groups
+## Groups
 * Create a group for the current user
 * Get all groups of current user
 * Delete a group
 
 
-##Members
+## Members
 * Add a member to a specified group
 * Remove a member from a specified group
 * Get all members based off of group id
 
-##Following
+## Following
 * Current user can follow another user
 * Current user can unfollow another user
 * Can get followers of current user
